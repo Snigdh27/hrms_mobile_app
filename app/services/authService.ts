@@ -11,3 +11,11 @@ export const loginUser = async (user_name: string, password: string) => {
 
   return response.data;
 };
+
+export const logoutUser = async () => {
+
+  const response = await API.post("/logout", {});
+
+  return response.data;
+
+};

@@ -1,25 +1,15 @@
-import { View, StyleSheet } from "react-native";
-import { useState } from "react";
+import { StyleSheet, View } from "react-native";
 import LoginForm from "./components/LoginForm";
-import ThemeToggle from "./components/ThemeToggle";
-import { lightTheme, darkTheme } from "./constants/theme";
+import { darkTheme } from "./constants/theme";
 
 export default function LoginScreen() {
 
-  const [isDark, setIsDark] = useState(false);
-
-  const theme = isDark ? darkTheme : lightTheme;
+  const isDark = true
+  const theme = darkTheme
 
   return (
     <View style={[styles.container, { backgroundColor: theme.background }]}>
-
-      <ThemeToggle
-        isDark={isDark}
-        toggleTheme={() => setIsDark(!isDark)}
-      />
-
       <LoginForm theme={theme} />
-
     </View>
   );
 }
